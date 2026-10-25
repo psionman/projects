@@ -123,7 +123,7 @@ def _restore_project(build_data: dict) -> None:
         "Restoring project",
         project=project.name,
     )
-    _update_version(project, build_data.current_version)
+    _update_version(build_data)
     project.save_history(build_data.previous_history)
 
 

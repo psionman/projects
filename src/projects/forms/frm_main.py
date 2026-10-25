@@ -14,6 +14,7 @@ from psiutils.utilities import restore_geometry, window_resize
 from projects.buttons import ButtonFrame
 from projects.common import build_project
 from projects.config import config
+from projects.constants import BUTTON_ICON_PATH
 from projects.data_store import store as data_store
 from projects.forms.frm_project_edit import ProjectEditFrame
 from projects.forms.frm_project_usage import ProjectVersionsFrame
@@ -119,6 +120,60 @@ class AppFrame:
 
         return frame
 
+    def _button_frame(self, master: tk.Frame) -> tk.Frame:
+        frame = ButtonFrame(master, tk.VERTICAL)
+        frame.buttons = self._frame_buttons(frame)
+
+        self.build_button = frame.get_button("build")
+        self.git_push_button = frame.get_button("git_push")
+        self.compare_button = frame.get_button("compare")
+        self.run_script_button = frame.get_button("run_script")
+        self.windows_build_button = frame.get_button("windows_build")
+
+        frame.enable(False)
+        return frame
+
+    def _frame_buttons(self, frame: ButtonFrame) -> list[IconButton]:
+        return [
+            frame.icon_button("edit", self._edit_project, True),
+            frame.icon_button("build", self._build_project, True, tag="build"),
+            # frame.icon_button(
+            #     "git-push", self._git_push, True, tag="git_push"
+            # ),
+            # frame.icon_button("update", self._update_pyproject),
+            frame.icon_button(
+                "open-file-manager",
+                self._open_dolphin,
+                True,
+                text="File manager",
+            ),
+            frame.icon_button("dev", self._open_development, True),
+            frame.icon_button("devin", self._open_devin, True, text="Devin"),
+            frame.icon_button("open-terminal", self._konsole, text="Terminal"),
+            IconButton(
+                frame,
+                txt.RUN_SCRIPT,
+                "script-text-play",
+                self._run_script,
+                tag="run_script",
+                icon_path=BUTTON_ICON_PATH,
+            ),
+            frame.icon_button(
+                "compare", self._compare_project, True, tag="compare"
+            ),
+            IconButton(
+                frame,
+                txt.BUILD_FOR_WINDOWS,
+                "windows",
+                self._build_for_windows,
+                tag="windows_build",
+                icon_path=BUTTON_ICON_PATH,
+            ),
+            frame.icon_button("delete", self._delete_project, True),
+            # frame.icon_button("refresh-view", self._refresh_projects),
+            frame.icon_button("cancel", self._dismiss, icon_colour="red"),
+        ]
+
     def _get_tree(self, master: tk.Frame) -> Treeview:
         """Return  a tree widget for events."""
         tree = Treeview(
@@ -193,58 +248,6 @@ class AppFrame:
         self.context_menu.tk_popup(event.x_root, event.y_root)
         selected_item = self.tree.identify_row(event.y)
         self.tree.selection_set(selected_item)
-
-    def _button_frame(self, master: tk.Frame) -> tk.Frame:
-        frame = ButtonFrame(master, tk.VERTICAL)
-        frame.buttons = self._frame_buttons(frame)
-
-        self.build_button = frame.get_button("build")
-        self.git_push_button = frame.get_button("git_push")
-        self.compare_button = frame.get_button("compare")
-        self.run_script_button = frame.get_button("run_script")
-        self.windows_build_button = frame.get_button("windows_build")
-
-        frame.enable(False)
-        return frame
-
-    def _frame_buttons(self, frame: ButtonFrame) -> list[IconButton]:
-        return [
-            frame.icon_button("edit", self._edit_project, True),
-            frame.icon_button("build", self._build_project, True, tag="build"),
-            # frame.icon_button(
-            #     "git-push", self._git_push, True, tag="git_push"
-            # ),
-            # frame.icon_button("update", self._update_pyproject),
-            frame.icon_button(
-                "open-file-manager",
-                self._open_dolphin,
-                True,
-                text="File manager",
-            ),
-            frame.icon_button("dev", self._open_development, True),
-            frame.icon_button("devin", self._open_devin, True, text="Devin"),
-            frame.icon_button("open-terminal", self._konsole, text="Terminal"),
-            IconButton(
-                frame,
-                txt.RUN_SCRIPT,
-                "start",
-                self._run_script,
-                tag="run_script",
-            ),
-            frame.icon_button(
-                "compare", self._compare_project, True, tag="compare"
-            ),
-            IconButton(
-                frame,
-                txt.BUILD_FOR_WINDOWS,
-                "windows",
-                self._build_for_windows,
-                tag="windows_build",
-            ),
-            frame.icon_button("delete", self._delete_project, True),
-            # frame.icon_button("refresh-view", self._refresh_projects),
-            frame.icon_button("cancel", self._dismiss, icon_colour="red"),
-        ]
 
     def _context_menu(self) -> tk.Menu:
         self.build_menu_item = MenuItem(

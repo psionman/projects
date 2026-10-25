@@ -1,5 +1,8 @@
 # History
 
+## Version 1.0.29 - 25 October 2026
+1. Use BUTTON_ICON_PATH for button icons
+
 ## Version 1.0.28 - 25 October 2026
 1. fix window geometry restore
 
