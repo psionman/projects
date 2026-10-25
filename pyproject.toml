@@ -34,6 +34,9 @@ select = [
 ]
 ignore = []
 
+[tool.uv.sources]
+psiutils = { path = "../../psi-utilities/psiutils", editable = true }
+
 [dependency-groups]
 dev = [
     "pytest",

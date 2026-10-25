@@ -8,7 +8,7 @@ from pathlib import Path
 from tkinter import messagebox, ttk
 
 from psiutils.constants import PAD, PADB, PADT, WidgetState
-from psiutils.utilities import geometry, window_resize
+from psiutils.utilities import restore_geometry, window_resize
 from psiutils.widgets import ScrollingCanvas
 
 from projects import logger
@@ -78,7 +78,7 @@ class CompareFrame:
     def _configure(self) -> None:
         root = self.root
         root.update_idletasks()
-        root.geometry(geometry(state, __file__))
+        restore_geometry(root, state, __file__, default="500x600")
         root.transient(self.parent.root)
         root.bind("<Control-x>", self._dismiss)
         root.bind(

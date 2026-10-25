@@ -1,5 +1,8 @@
 # History
 
+## Version 1.0.28 - 25 October 2026
+1. fix window geometry restore
+
 ## Version 1.0.27 - 1 October 2026
 1. Add ability to open development environment (codium + devin)
 

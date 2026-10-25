@@ -9,7 +9,7 @@ from psiutils.buttons import IconButton
 from psiutils.constants import PAD, PADL, Status
 from psiutils.menus import Menu, MenuItem
 from psiutils.treeview import ColumnDefn, Treeview
-from psiutils.utilities import geometry, window_resize
+from psiutils.utilities import restore_geometry, window_resize
 
 from projects.buttons import ButtonFrame
 from projects.common import build_project
@@ -72,7 +72,7 @@ class AppFrame:
 
     def _show(self):
         root = self.root
-        root.geometry(geometry(state, __file__))
+        restore_geometry(root, state, __file__, default="500x600")
         root.title(FRAME_TITLE)
 
         main_menu = MainMenu(self)

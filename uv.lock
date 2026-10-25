@@ -238,7 +238,7 @@ wheels = [
 
 [[package]]
 name = "projects"
-version = "1.0.19"
+version = "1.0.27"
 source = { editable = "." }
 dependencies = [
     { name = "clipboard" },
@@ -265,7 +265,7 @@ requires-dist = [
     { name = "dotenv", specifier = ">=0.9.9" },
     { name = "json5", specifier = ">=0.15.0" },
     { name = "platformdirs", specifier = ">=4.11.7" },
-    { name = "psiutils", specifier = ">=2.0.1" },
+    { name = "psiutils", editable = "../../psi-utilities/psiutils" },
     { name = "python-dateutil", specifier = ">=2.9.0.post0" },
     { name = "tksheet", specifier = ">=7.6.0" },
 ]
@@ -311,8 +311,8 @@ wheels = [
 
 [[package]]
 name = "psiutils"
-version = "2.0.2"
-source = { registry = "https://pypi.org/simple" }
+version = "2.0.3"
+source = { editable = "../../psi-utilities/psiutils" }
 dependencies = [
     { name = "appdirs" },
     { name = "iniconfig" },
@@ -333,10 +333,31 @@ dependencies = [
     { name = "tomli" },
     { name = "tomli-w" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/20/ca/b907999c2bb9f57e9dd0672454774e5307b6d6b5313afe9d8ff3b183f08e/psiutils-2.0.2.tar.gz", hash = "sha256:f0a953dd90ea2662ecd407d03aff479efaf06f49fc965545dd11adef85348ad7", size = 238264, upload-time = "2026-09-08T06:59:24.025Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/1f/1b/a52f0f9badfd0fdf87c82a50e29be788dc409eafd4e977df8f9ce98d2fd7/psiutils-2.0.2-py3-none-any.whl", hash = "sha256:21b3ab137ae436fca06f411fa3eb50083b66e66571fa477ba2973badc39573dc", size = 266283, upload-time = "2026-09-08T06:59:22.578Z" },
+
+[package.metadata]
+requires-dist = [
+    { name = "appdirs", specifier = ">=1.4.4" },
+    { name = "iniconfig", specifier = ">=2.1.0" },
+    { name = "markdown", specifier = ">=3.8.2" },
+    { name = "packaging", specifier = ">=25.0" },
+    { name = "pillow", specifier = ">=11.3.0" },
+    { name = "pluggy", specifier = ">=1.6.0" },
+    { name = "psi-toml", specifier = ">=0.0.12" },
+    { name = "psiconfig", specifier = ">=0.0.14" },
+    { name = "pycairo", specifier = ">=1.28.0" },
+    { name = "pygments", specifier = ">=2.19.2" },
+    { name = "pytest", specifier = ">=9.0.2" },
+    { name = "ruff", specifier = ">=0.15.15" },
+    { name = "structlog", specifier = ">=25.4.0" },
+    { name = "tkcalendar", specifier = ">=1.6.1" },
+    { name = "tkinterweb", specifier = ">=4.4.4" },
+    { name = "tkinterweb-tkhtml", specifier = ">=1.1.1" },
+    { name = "tomli", specifier = ">=2.2.1" },
+    { name = "tomli-w", specifier = ">=1.2.0" },
 ]
+
+[package.metadata.requires-dev]
+dev = [{ name = "pytest" }]
 
 [[package]]
 name = "pycairo"

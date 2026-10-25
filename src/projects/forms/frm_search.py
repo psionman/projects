@@ -9,7 +9,7 @@ from tkinter import ttk
 from clipboard import copy
 from psiutils.buttons import ButtonFrame, IconButton
 from psiutils.constants import PAD
-from psiutils.utilities import geometry, window_resize
+from psiutils.utilities import restore_geometry, window_resize
 
 from projects.constants import APP_TITLE
 from projects.data_store import store as data_store
@@ -52,7 +52,7 @@ class SearchFrame:
 
     def _show(self) -> None:
         root = self.root
-        root.geometry(geometry(state, __file__))
+        restore_geometry(root, state, __file__, default="500x600")
         root.title(FRAME_TITLE)
 
         root.rowconfigure(0, weight=1)

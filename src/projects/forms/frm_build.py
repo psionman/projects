@@ -1,10 +1,11 @@
+# forms/frm_build.py
 import os
 import tkinter as tk
 from tkinter import messagebox, ttk
 
 from psiutils.buttons import IconButton
 from psiutils.constants import PAD, Status, WidgetState
-from psiutils.utilities import geometry, window_resize
+from psiutils.utilities import restore_geometry, window_resize
 from psiutils.widgets import WaitCursor, clickable_widget
 
 from projects import logger
@@ -48,7 +49,7 @@ class BuildFrame:
 
     def _show(self) -> None:
         root = self.root
-        root.geometry(geometry(state, __file__))
+        restore_geometry(root, state, __file__, default="500x600")
         if self.git_commit:
             root.title("Git apply")
         else:

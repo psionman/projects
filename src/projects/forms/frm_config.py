@@ -4,7 +4,7 @@ import tkinter as tk
 from tkinter import filedialog, ttk
 
 from psiutils.constants import PAD
-from psiutils.utilities import geometry, window_resize
+from psiutils.utilities import restore_geometry, window_resize
 
 from projects import logger
 from projects.buttons import ButtonFrame, IconButton
@@ -31,7 +31,7 @@ class ConfigFrame:
 
     def _show(self) -> None:
         root = self.root
-        root.geometry(geometry(state, __file__))
+        restore_geometry(root, state, __file__, default="500x600")
         root.title(txt.CONFIG)
 
         root.wait_visibility()

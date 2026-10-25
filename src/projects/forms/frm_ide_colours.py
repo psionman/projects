@@ -8,7 +8,7 @@ from tkinter import colorchooser, ttk
 
 from psiutils.buttons import IconButton
 from psiutils.constants import PAD
-from psiutils.utilities import geometry, window_resize
+from psiutils.utilities import restore_geometry, window_resize
 
 from projects.buttons import ButtonFrame
 from projects.constants import APP_TITLE, ICON_DIR
@@ -49,7 +49,7 @@ class IdeColoursFrame:
 
     def show(self):
         root = self.root
-        root.geometry(geometry(state, __file__))
+        restore_geometry(root, state, __file__, default="500x600")
         root.title(f"{FRAME_TITLE} - IDE Colours")
 
         root.rowconfigure(0, weight=1)

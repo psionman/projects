@@ -6,7 +6,7 @@ from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
 from psiutils.constants import PAD, Mode, Status, WidgetState
-from psiutils.utilities import geometry, window_resize
+from psiutils.utilities import restore_geometry, window_resize
 
 from projects import logger
 from projects.buttons import ButtonFrame, IconButton
@@ -83,7 +83,7 @@ class ProjectEditFrame:
 
     def _show(self) -> None:
         root = self.root
-        root.geometry(geometry(state, __file__))
+        restore_geometry(root, state, __file__, default="500x600")
         root.title(FRAME_TITLE)
         root.transient(self.parent.root)
 

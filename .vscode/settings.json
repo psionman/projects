@@ -13,4 +13,5 @@
     "statusBar.foreground": "#000000",
     "statusBarItem.hoverBackground": "#bbbbbb",
   },
+  "python.languageServer": "None",
 }

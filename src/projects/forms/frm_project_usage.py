@@ -16,7 +16,7 @@ from pathlib import Path
 from tkinter import messagebox, ttk
 
 from psiutils.constants import PAD, Mode, Status, WidgetState
-from psiutils.utilities import geometry, window_resize
+from psiutils.utilities import restore_geometry, window_resize
 from psiutils.widgets import ScrollingCanvas
 
 from projects.buttons import ButtonFrame
@@ -101,7 +101,7 @@ class ProjectVersionsFrame:
         Typically called during initialization to render the window.
         """
         root = self.root
-        root.geometry(geometry(state, __file__))
+        restore_geometry(root, state, __file__, default="500x600")
         root.title(FRAME_TITLE)
         root.transient(self.parent.root)
 
