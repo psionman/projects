@@ -49,7 +49,7 @@ class IdeColoursFrame:
 
     def show(self):
         root = self.root
-        restore_geometry(root, state, __file__, default="500x600")
+        restore_geometry(root, state, __file__)
         root.title(f"{FRAME_TITLE} - IDE Colours")
 
         root.rowconfigure(0, weight=1)

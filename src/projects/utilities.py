@@ -83,40 +83,12 @@ dbus.mainloop.glib.DBusGMainLoop(set_as_default=True)
 
 def open_dolphin(path: str | Path) -> None:
     path = Path(path).resolve()
-
-    bus = dbus.SessionBus()
-
-    service = _find_dolphin_service(bus)
-
-    if service is None:
-        subprocess.Popen(
-            ["dolphin", str(path)],
-            start_new_session=True,
+    try:
+        bus = dbus.SessionBus()
+        obj = bus.get_object(
+            "org.freedesktop.FileManager1", "/org/freedesktop/FileManager1"
         )
-        return
-
-    obj = bus.get_object(
-        service,
-        "/dolphin/Dolphin_1",
-    )
-
-    dolphin = dbus.Interface(
-        obj,
-        "org.kde.dolphin.MainWindow",
-    )
-
-    dolphin.openDirectories(
-        dbus.Array(
-            [path.as_uri()],
-            signature="s",
-        ),
-        False,
-    )
-
-
-def _find_dolphin_service(bus) -> str | None:
-    names = bus.list_names()
-
-    services = [name for name in names if name.startswith("org.kde.dolphin-")]
-
-    return services[0] if services else None
+        dolphin = dbus.Interface(obj, "org.freedesktop.FileManager1")
+        dolphin.ShowFolders([path.as_uri()], "")
+    except dbus.DBusException:
+        subprocess.Popen(["dolphin", str(path)], start_new_session=True)

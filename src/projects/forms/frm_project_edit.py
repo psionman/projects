@@ -83,8 +83,8 @@ class ProjectEditFrame:
 
     def _show(self) -> None:
         root = self.root
-        restore_geometry(root, state, __file__, default="500x600")
         root.title(FRAME_TITLE)
+        restore_geometry(root, state, __file__)
         root.transient(self.parent.root)
 
         root.rowconfigure(0, weight=1)

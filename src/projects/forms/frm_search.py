@@ -52,7 +52,7 @@ class SearchFrame:
 
     def _show(self) -> None:
         root = self.root
-        restore_geometry(root, state, __file__, default="500x600")
+        restore_geometry(root, state, __file__)
         root.title(FRAME_TITLE)
 
         root.rowconfigure(0, weight=1)

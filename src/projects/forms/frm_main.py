@@ -1,6 +1,7 @@
 """MainFrame for project management."""
 
 import tkinter as tk
+from dataclasses import dataclass
 from pathlib import Path
 from tkinter import messagebox, ttk
 from typing import Any
@@ -37,6 +38,16 @@ COLUMN_DEFS = (
 )
 
 
+@dataclass
+class Command:
+    name: str
+    callback: callable = None
+    dimmable: bool = False
+    text: str = ""
+    tag: str = ""
+    icon_path: str = ""
+
+
 class AppFrame:
     """
     MainFrame for project management.
@@ -50,6 +61,34 @@ class AppFrame:
 
     def __init__(self, root):
         self.root = root
+
+        self.commands = [
+            Command("edit", self._edit_project, True),
+            Command("build", self._build_project, True, tag="build"),
+            Command(
+                "open-file-manager",
+                self._open_dolphin,
+                True,
+                text="File manager",
+            ),
+            Command("dev", self._open_development, True),
+            Command("devin", self._open_devin, True, text="Devin"),
+            Command("open-terminal", self._konsole, text="Terminal"),
+            Command(
+                txt.RUN_SCRIPT,
+                self._run_script,
+                tag="run_script",
+                icon_path=BUTTON_ICON_PATH,
+            ),
+            Command("compare", self._compare_project, True, tag="compare"),
+            Command("git_push", self._git_push, True),
+            Command(
+                "windows_build",
+                self._build_for_windows,
+                True,
+                tag="windows_build",
+            ),
+        ]
 
         self.projects = data_store.projects
         data_store.subscribe(self._populate_tree)
@@ -73,13 +112,11 @@ class AppFrame:
 
     def _show(self):
         root = self.root
-        restore_geometry(root, state, __file__, default="500x600")
+        restore_geometry(root, state, __file__)
         root.title(FRAME_TITLE)
 
         main_menu = MainMenu(self)
         main_menu.create()
-
-        self.context_menu = self._context_menu()
 
         root.rowconfigure(0, weight=1)
         root.columnconfigure(0, weight=1)
@@ -91,6 +128,8 @@ class AppFrame:
         self.button_frame.grid(
             row=0, column=1, rowspan=9, sticky=tk.NS, padx=PAD, pady=PAD
         )
+
+        self.context_menu = self._context_menu()
 
         sizegrip = ttk.Sizegrip(root)
         sizegrip.grid(column=1, sticky=tk.SE)
@@ -129,50 +168,23 @@ class AppFrame:
         self.compare_button = frame.get_button("compare")
         self.run_script_button = frame.get_button("run_script")
         self.windows_build_button = frame.get_button("windows_build")
-
         frame.enable(False)
         return frame
 
     def _frame_buttons(self, frame: ButtonFrame) -> list[IconButton]:
-        return [
-            frame.icon_button("edit", self._edit_project, True),
-            frame.icon_button("build", self._build_project, True, tag="build"),
-            # frame.icon_button(
-            #     "git-push", self._git_push, True, tag="git_push"
-            # ),
-            # frame.icon_button("update", self._update_pyproject),
+        buttons = [
             frame.icon_button(
-                "open-file-manager",
-                self._open_dolphin,
-                True,
-                text="File manager",
-            ),
-            frame.icon_button("dev", self._open_development, True),
-            frame.icon_button("devin", self._open_devin, True, text="Devin"),
-            frame.icon_button("open-terminal", self._konsole, text="Terminal"),
-            IconButton(
-                frame,
-                txt.RUN_SCRIPT,
-                "script-text-play",
-                self._run_script,
-                tag="run_script",
-                icon_path=BUTTON_ICON_PATH,
-            ),
-            frame.icon_button(
-                "compare", self._compare_project, True, tag="compare"
-            ),
-            IconButton(
-                frame,
-                txt.BUILD_FOR_WINDOWS,
-                "windows",
-                self._build_for_windows,
-                tag="windows_build",
-                icon_path=BUTTON_ICON_PATH,
-            ),
-            frame.icon_button("delete", self._delete_project, True),
-            # frame.icon_button("refresh-view", self._refresh_projects),
-            frame.icon_button("cancel", self._dismiss, icon_colour="red"),
+                command.name,
+                command.callback,
+                command.dimmable,
+                tag=command.tag,
+            )
+            for command in self.commands
         ]
+        buttons.append(
+            frame.icon_button("cancel", self._dismiss, icon_colour="red")
+        )
+        return buttons
 
     def _get_tree(self, master: tk.Frame) -> Treeview:
         """Return  a tree widget for events."""
@@ -250,32 +262,22 @@ class AppFrame:
         self.tree.selection_set(selected_item)
 
     def _context_menu(self) -> tk.Menu:
-        self.build_menu_item = MenuItem(
-            txt.BUILD, self._build_project, dimmable=True
-        )
-        self.compare_menu_item = MenuItem(
-            txt.COMPARE, self._compare_project, dimmable=True
-        )
-        self.run_script_menu_item = MenuItem(
-            txt.RUN_SCRIPT, self._run_script, dimmable=True
-        )
-        self.windows_build_menu_item = MenuItem(
-            txt.BUILD_FOR_WINDOWS, self._build_for_windows, dimmable=True
-        )
         menu_items = [
-            MenuItem(txt.EDIT, self._edit_project, dimmable=True),
-            self.build_menu_item,
-            MenuItem(txt.UPDATE, self._update_pyproject, dimmable=True),
-            MenuItem(txt.DEVIN, self._open_devin, dimmable=True),
-            MenuItem(txt.KONSOLE, self._konsole, dimmable=True),
-            self.run_script_menu_item,
-            self.compare_menu_item,
-            self.windows_build_menu_item,
-            MenuItem(txt.DELETE, self._delete_project, dimmable=True),
+            MenuItem(
+                command.text,
+                command.callback,
+                dimmable=command.dimmable,
+                tag=command.tag,
+            )
+            for command in self.commands
         ]
-        context_menu = Menu(self.root, menu_items)
-        context_menu.enable(False)
-        return context_menu
+        menu = Menu(self.root, menu_items)
+        self.build_menu_item = menu.get_menu_item("build")
+        self.compare_menu_item = menu.get_menu_item("compare")
+        self.run_script_menu_item = menu.get_menu_item("run_script")
+        self.windows_build_menu_item = menu.get_menu_item("windows_build")
+        menu.enable(False)
+        return menu
 
     def _new_project(self, *args) -> None:
         dlg = ProjectEditFrame(self, txt.NEW)
@@ -288,7 +290,7 @@ class AppFrame:
         self.update_projects(dlg)
 
     def _build_project(self, *args) -> None:
-        # TODO why is this differnt from _edit_project?
+        # TODO why is this different from _edit_project?
         build_project(self, self.project)
 
     def _compare_project(self, refresh: bool = False) -> None:
@@ -319,13 +321,6 @@ class AppFrame:
             messagebox.showerror("Save", "Save failed", parent=self.root)
             return
         self._populate_tree()
-
-    def _update_pyproject(self, *args) -> None:
-        code = self.project.update_pyproject()
-        if code == 0:
-            messagebox.showinfo("", "Project updated")
-        else:
-            messagebox.showerror("", f"Project not updated - code: {code}")
 
     def _open_dolphin(self, *args) -> None:
         open_dolphin(self.project.base_dir)

@@ -101,7 +101,7 @@ class ProjectVersionsFrame:
         Typically called during initialization to render the window.
         """
         root = self.root
-        restore_geometry(root, state, __file__, default="500x600")
+        restore_geometry(root, state, __file__)
         root.title(FRAME_TITLE)
         root.transient(self.parent.root)
 

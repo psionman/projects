@@ -49,7 +49,7 @@ class BuildFrame:
 
     def _show(self) -> None:
         root = self.root
-        restore_geometry(root, state, __file__, default="500x600")
+        restore_geometry(root, state, __file__)
         if self.git_commit:
             root.title("Git apply")
         else:

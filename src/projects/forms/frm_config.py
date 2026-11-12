@@ -31,7 +31,7 @@ class ConfigFrame:
 
     def _show(self) -> None:
         root = self.root
-        restore_geometry(root, state, __file__, default="500x600")
+        restore_geometry(root, state, __file__)
         root.title(txt.CONFIG)
 
         root.wait_visibility()

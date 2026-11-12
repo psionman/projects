@@ -78,7 +78,7 @@ class CompareFrame:
     def _configure(self) -> None:
         root = self.root
         root.update_idletasks()
-        restore_geometry(root, state, __file__, default="500x600")
+        restore_geometry(root, state, __file__)
         root.transient(self.parent.root)
         root.bind("<Control-x>", self._dismiss)
         root.bind(
