@@ -24,13 +24,13 @@ from projects.main_menu import MainMenu
 from projects.project import Project
 from projects.state import state
 from projects.text import Text
-from projects.utilities import call_process, open_dolphin
+from projects.utilities import call_process, open_dolphin, open_in_kate
 
 txt = Text()
 
 FRAME_TITLE = "Project management"
 
-COLUMN_DEFS = (
+TREE_COLUMNS = (
     ColumnDefn("key", "", 0),
     ColumnDefn("project_name", "Project", 10),
     # ColumnDefn("script", "Script", 1),?
@@ -74,6 +74,27 @@ class AppFrame:
             Command("dev", self._open_development, True),
             Command("devin", self._open_devin, True, text="Devin"),
             Command("open-terminal", self._konsole, text="Terminal"),
+            Command(
+                "open-document",
+                self._open_config,
+                text="Open config",
+                dimmable=True,
+                tag="open_config",
+            ),
+            Command(
+                "open-document",
+                self._open_state,
+                text="Open state",
+                dimmable=True,
+                tag="open_state",
+            ),
+            Command(
+                "open-document",
+                self._open_log,
+                text="Open log",
+                dimmable=True,
+                tag="open_log",
+            ),
             Command(
                 txt.RUN_SCRIPT,
                 self._run_script,
@@ -178,6 +199,7 @@ class AppFrame:
                 command.callback,
                 command.dimmable,
                 tag=command.tag,
+                text=command.text,
             )
             for command in self.commands
         ]
@@ -190,7 +212,7 @@ class AppFrame:
         """Return  a tree widget for events."""
         tree = Treeview(
             master,
-            column_defs=COLUMN_DEFS,
+            column_defs=TREE_COLUMNS,
             selectmode="browse",
             height=15,
             show="headings",
@@ -228,14 +250,24 @@ class AppFrame:
         config.save()
 
     def _enable_relevant_items(self) -> None:
-        self.button_frame.enable(True)
-        self.context_menu.enable(True)
+        self.button_frame.enable()
+        self.context_menu.enable()
 
         self._enable_script_items()
         self._enable_windows_items()
 
         if not self.project.pypi:
             self._disable_non_pypi_buttons()
+
+        if not self.project.config_path.exists():
+            self.button_frame.get_button("open_config").disable()
+            self.context_menu.get_menu_item("open_config").disable()
+        if not self.project.state_path.exists():
+            self.button_frame.get_button("open_state").disable()
+            self.context_menu.get_menu_item("open_state").disable()
+        if not self.project.log_path.exists():
+            self.button_frame.get_button("open_log").disable()
+            self.context_menu.get_menu_item("open_log").disable()
 
     def _enable_script_items(self) -> None:
         enable = bool(self.project.script)
@@ -363,6 +395,15 @@ class AppFrame:
         projects = data_store.get_projects()
         data_store.load(projects)
         self._populate_tree()
+
+    def _open_config(self, *args) -> None:
+        open_in_kate(str(self.project.config_path))
+
+    def _open_state(self, *args) -> None:
+        open_in_kate(str(self.project.state_path))
+
+    def _open_log(self, *args) -> None:
+        open_in_kate(str(self.project.log_path))
 
     def _dismiss(self, *args) -> None:
         self.root.destroy()

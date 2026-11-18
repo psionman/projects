@@ -102,6 +102,37 @@ class Project:
         """Return path to pyprojects file."""
         return Path(self.base_dir, PYPROJECT_TOML)
 
+    @property
+    def log_path(self) -> Path:
+        """Return path to log file."""
+        module = Path(self.source_dir).parts[-1]
+        return Path(Path.home(), ".local", "share", module, "app.log")
+
+    @property
+    def config_path(self) -> Path:
+        """Return path to config file."""
+        module = Path(self.source_dir).parts[-1]
+        return Path(Path.home(), ".config", module, "config.toml")
+
+    @property
+    def state_path(self) -> Path:
+        """Return path to state file."""
+        module = Path(self.source_dir).parts[-1]
+        return Path(Path.home(), ".local", "state", module, "state.toml")
+
+    # def _open_config(self, *args) -> None:
+    #     module = Path(self.project.source_dir).parts[-1]
+    #     config_path = Path(Path.home(), ".config", module, "config.toml")
+    #     open_in_kate(str(config_path))
+
+    # def _open_state(self, *args) -> None:
+    #     module = Path(self.project.source_dir).parts[-1]
+    #     state_path = Path(Path.home(), ".local", "state", module, "state.toml")
+    #     open_in_kate(str(state_path))
+
+    # def _open_log(self, *args) -> None:
+    #     open_in_kate(str(log_path))
+
     def _get_new_history(self) -> str:
         if not self.history:
             return []
