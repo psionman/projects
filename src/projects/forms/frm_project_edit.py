@@ -3,7 +3,7 @@
 import os
 import tkinter as tk
 from pathlib import Path
-from tkinter import filedialog, messagebox, ttk
+from tkinter import filedialog, messagebox, simpledialog, ttk
 
 from psiutils.constants import PAD, Mode, Status, WidgetState
 from psiutils.utilities import restore_geometry, window_resize
@@ -48,6 +48,7 @@ class ProjectEditFrame:
         if not project:
             project = Project()
         self.project = project
+        self.old_name = project.name
 
         self.button_frame = None
 
@@ -127,7 +128,7 @@ class ProjectEditFrame:
 
         state = (
             WidgetState.NORMAL
-            if self.mode in (Mode.EDIT, Mode.NEW)
+            if self.mode == Mode.NEW
             else WidgetState.READONLY
         )
         entry = ttk.Entry(frame, textvariable=self.project_name, state=state)
@@ -213,7 +214,7 @@ class ProjectEditFrame:
 
     def _frame_buttons(self, frame: ButtonFrame) -> list[IconButton]:
         return [
-            # self.desktop_button,
+            frame.icon_button("rename", self._rename),
             IconButton(
                 frame,
                 txt.IDE_COLOURS,
@@ -319,11 +320,12 @@ class ProjectEditFrame:
 
     def _record_changes(self) -> dict:
         changes = {}
-        if self.project.name != self.project_name.get():
+        if self.project.name != self.old_name:
             changes["project_name"] = (
                 self.project.name,
                 self.project_name.get(),
             )
+            self.old_name = self.project_name.get()
         if self.project.base_dir != self.base_dir.get():
             changes["base_dir"] = (
                 self.project.base_dir,
@@ -372,6 +374,17 @@ class ProjectEditFrame:
 
     def open_kate(self, file_path: str) -> None:
         call_process(["kate", file_path])
+
+    def _rename(self, *args) -> None:
+        new_name = simpledialog.askstring(
+            "Input", "New name for project?", parent=self.root
+        )
+        if not new_name:
+            return
+        data_store.projects.pop(self.project.name)
+        data_store.projects[new_name] = self.project
+        self.project.name = new_name
+        self.project_name.set(new_name)
 
     def _save(self, *args) -> None:
         changes = self._record_changes()

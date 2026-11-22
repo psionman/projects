@@ -109,6 +109,7 @@ class AppFrame:
                 True,
                 tag="windows_build",
             ),
+            Command("delete", self._delete_project, True),
         ]
 
         self.projects = data_store.projects

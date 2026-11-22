@@ -33,7 +33,7 @@ class ProjectStore:
     @property
     def projects(self) -> dict[str, Project]:
         """Read-only view; mutate via add/remove/update below."""
-        return dict(self._projects)
+        return self._projects
 
     @projects.setter
     def projects(self, projects: dict[str, Project]) -> None:
