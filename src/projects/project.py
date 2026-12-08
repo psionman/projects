@@ -268,7 +268,7 @@ class Project:
         return Status.SUCCESS
 
     def save_history(self, history: str) -> int:
-        return io.update_file(self.history_path, "\n".join(history))
+        return io.update_file(self.history_path, history)
 
     def update_pyproject(self) -> int:
         """Create a requirements.txt and update pyproject.toml accordingly."""

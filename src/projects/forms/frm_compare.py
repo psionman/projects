@@ -356,7 +356,7 @@ class CompareFrame:
 
         self.root.withdraw()
         # print(f"kdiff3 {paths[0]} {paths[1]} -o {paths[0]}")
-        subprocess.run(["kdiff3", *paths, "-o", paths[0]])
+        subprocess.run(["meld", *paths])
         self.root.deiconify()
         (self.missing, self.mismatches) = compare(
             self.project.source_dir, self.env_version.dir

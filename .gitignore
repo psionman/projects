@@ -17,6 +17,7 @@ staticfiles/
 venv/
 env/
 .python-version
+uv.lock
 
 # Distribution / packaging
 build/

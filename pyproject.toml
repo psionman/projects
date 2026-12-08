@@ -1,6 +1,6 @@
 [project]
 name = "projects"
-version = "1.0.27"
+version = "1.0.30"
 description = "Manage python projects"
 authors = [
     { name = "Jeff Watkins", email = "jeffwatkins2000@gmail.com" },
@@ -33,6 +33,10 @@ select = [
     "UP",
 ]
 ignore = []
+
+[tool.uv.sources.psiutils]
+path = "/home/jeff/projects/psi-utilities/psiutils"
+editable = true
 
 [dependency-groups]
 dev = [

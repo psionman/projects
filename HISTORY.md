@@ -1,7 +1,13 @@
 # History
 
-## Version 1.0.29 - 25 October 2026
-1. Use BUTTON_ICON_PATH for button icons
+
+## Version 1.0.30 - 5 December 2026
+1. Fix history save
+2. Refresh projects on edit and build
+
+## Version 1.0.29 - 22 November 2026
+1. Addstate and config buttons
+2. Allow project rename
 
 ## Version 1.0.28 - 25 October 2026
 1. fix window geometry restore
@@ -125,3 +131,4 @@
 
 ## version 0.0.0 - 6 Nov 2025
 1. Copy from 'package'
+

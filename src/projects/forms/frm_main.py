@@ -31,9 +31,8 @@ txt = Text()
 FRAME_TITLE = "Project management"
 
 TREE_COLUMNS = (
-    ColumnDefn("key", "", 0),
-    ColumnDefn("project_name", "Project", 10),
-    # ColumnDefn("script", "Script", 1),?
+    ColumnDefn("project_name", "Project", 200),
+    ColumnDefn("version", "Version", 80),
     ColumnDefn("main", "Description", 400),
 )
 
@@ -110,6 +109,7 @@ class AppFrame:
                 tag="windows_build",
             ),
             Command("delete", self._delete_project, True),
+            Command("refresh", self._refresh_projects),
         ]
 
         self.projects = data_store.projects
@@ -233,7 +233,7 @@ class AppFrame:
             for key in sorted(self.projects.keys(), key=lambda k: k.lower())
         }
         return [
-            (project.name, project.description)
+            (project.name, project.version, project.description)
             for project in projects.values()
         ]
 
@@ -321,10 +321,12 @@ class AppFrame:
         dlg = ProjectEditFrame(self, txt.EDIT, self.project)
         self.root.wait_window(dlg.root)
         self.update_projects(dlg)
+        self._refresh_projects()
 
     def _build_project(self, *args) -> None:
         # TODO why is this different from _edit_project?
         build_project(self, self.project)
+        self._refresh_projects()
 
     def _compare_project(self, refresh: bool = False) -> None:
         dlg = ProjectVersionsFrame(self, self.project, refresh)

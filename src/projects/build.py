@@ -22,6 +22,8 @@ except TypeError:
     logger.error("No .env file found in root dir, or invalid content.")
     UV_PUBLISH_TOKEN = False
 
+GIT_TRUNK = "main"
+
 
 @dataclass
 class BuildData:
@@ -190,7 +192,7 @@ def _git_push(build_data: dict) -> int:
     returncode += _proc_action(
         project, ["git", "commit", "-m", build_data.commit_text]
     )
-    returncode += _proc_action(project, ["git", "push", "origin", "master"])
+    returncode += _proc_action(project, ["git", "push", "origin", GIT_TRUNK])
 
     if returncode == 0:
         logger.info(
