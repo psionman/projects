@@ -1,5 +1,7 @@
 # History
 
+## Version 1.0.31 - 10 December 2026
+1. Add tags to projects
 
 ## Version 1.0.30 - 5 December 2026
 1. Fix history save
@@ -131,4 +133,3 @@
 
 ## version 0.0.0 - 6 Nov 2025
 1. Copy from 'package'
-

@@ -7,6 +7,7 @@ from tkinter import filedialog, messagebox, simpledialog, ttk
 
 from psiutils.constants import PAD, Mode, Status, WidgetState
 from psiutils.utilities import restore_geometry, window_resize
+from psiutils.widgets import clickable_widget
 
 from projects import logger
 from projects.buttons import ButtonFrame, IconButton
@@ -44,6 +45,7 @@ class ProjectEditFrame:
         self.style = ttk.Style()
         self.script_button = None
         self.desktop_button = None
+        self.tags = sorted(list(data_store.tags))
 
         if not project:
             project = Project()
@@ -63,6 +65,7 @@ class ProjectEditFrame:
         self.desktop_file = tk.StringVar(value=project.desktop_file)
         self.script = tk.StringVar(value=project.script)
         self.repository = tk.StringVar(value=project.repository)
+        self.tag = tk.StringVar(value=project.tag)
 
         # Trace
         self.project_name.trace_add("write", self._check_value_changed)
@@ -74,6 +77,7 @@ class ProjectEditFrame:
         self.script.trace_add("write", self._check_value_changed)
         self.desktop_file.trace_add("write", self._check_value_changed)
         self.repository.trace_add("write", self._check_value_changed)
+        self.tag.trace_add("write", self._check_value_changed)
 
         self._show()
 
@@ -181,7 +185,7 @@ class ProjectEditFrame:
         button.grid(row=row, column=3, pady=PAD)
 
         row += 1
-        label = ttk.Label(frame, text="script")
+        label = ttk.Label(frame, text="Script")
         label.grid(row=row, column=0, sticky=tk.E, pady=PAD)
 
         entry = ttk.Entry(frame, textvariable=self.script)
@@ -189,6 +193,17 @@ class ProjectEditFrame:
 
         button = IconButton(frame, txt.OPEN, "open-folder", self._get_script)
         button.grid(row=row, column=3, pady=PAD)
+
+        row += 1
+        label = ttk.Label(frame, text="Tag")
+        label.grid(row=row, column=0, sticky=tk.E, pady=PAD)
+        combobox = ttk.Combobox(
+            frame,
+            textvariable=self.tag,
+            values=[x for x in self.tags],
+        )
+        combobox.grid(row=row, column=1, sticky=tk.W)
+        clickable_widget(combobox)
 
         row += 1
         check_button = ttk.Checkbutton(
@@ -359,6 +374,12 @@ class ProjectEditFrame:
                 self.repository.get(),
             )
 
+        if self.project.tag != self.tag.get():
+            changes["tag"] = (
+                self.project.tag,
+                self.tag.get(),
+            )
+
         return changes
 
     def _project_colours(self, *args) -> None:
@@ -402,6 +423,7 @@ class ProjectEditFrame:
         self.project.script = self.script.get()
         self.project.desktop_file = self.desktop_file.get()
         self.project.repository = self.repository.get()
+        self.project.tag = self.tag.get()
 
         # for key in self.project.workbench_colours.keys():
         #     colour = getattr(self, key).get()

@@ -17,11 +17,11 @@ wheels = [
 
 [[package]]
 name = "babel"
-version = "2.18.0"
+version = "2.19.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/7d/b2/51899539b6ceeeb420d40ed3cd4b7a40519404f9baf3d4ac99dc413a834b/babel-2.18.0.tar.gz", hash = "sha256:b80b99a14bd085fcacfa15c9165f651fbb3406e66cc603abf11c5750937c992d", size = 9959554, upload-time = "2026-02-01T12:30:56.078Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/32/44/744169ce3677a541439bc9506ef08bd85674e9d6e3895ebe5a87ff65fb7a/babel-2.19.0.tar.gz", hash = "sha256:fddd2cbbbac7c299af3c2880be23609c331bd94f0912baca6cb0abfe054dfc27", size = 10695455, upload-time = "2026-11-24T20:14:32.427Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/77/f5/21d2de20e8b8b0408f0681956ca2c69f1320a3848ac50e6e7f39c6159675/babel-2.18.0-py3-none-any.whl", hash = "sha256:e2b422b277c2b9a9630c1d7903c2a00d0830c409c59ac8cae9081c92f1aeba35", size = 10196845, upload-time = "2026-02-01T12:30:53.445Z" },
+    { url = "https://files.pythonhosted.org/packages/71/3b/ddf4b07be846bfa361683729b5948c9c61a87fbdf09e69540d8e586bb7c5/babel-2.19.0-py3-none-any.whl", hash = "sha256:6d49734aed1d595b2c065d012174df8c83964692f26fc461702281634dd7555b", size = 10983582, upload-time = "2026-11-24T20:14:30.163Z" },
 ]
 
 [[package]]
@@ -115,14 +115,14 @@ wheels = [
 
 [[package]]
 name = "markdown"
-version = "3.11.3"
+version = "3.11.4"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.11'",
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ca/eb/dc0fd6eff604bfb870b7fb68b90985a32caaf3c76f67736bbf7f438acd59/markdown-3.11.3.tar.gz", hash = "sha256:81eb91631dc97ad1efbc76019ef0f80fe90ca49ddf81546752d79989c3bfff3e", size = 498810, upload-time = "2026-11-05T20:30:52.926Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/1c/ff/8644daa33bfdf552c9cfec8d1fc2c690f57a347808f62c406ac6557329c2/markdown-3.11.4.tar.gz", hash = "sha256:c911a757f33d64a2578bed2d20c57e007b2aedd8a67bceabd593b31143d54ead", size = 505340, upload-time = "2026-11-25T16:26:12.029Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/81/6f/1fa8970e960e5c832874399e6efa564870ade8206d57fef5d5e296b834f5/markdown-3.11.3-py3-none-any.whl", hash = "sha256:e1a31a112232504d753e5c01bb8c2de90d3f0ba986b063e10770cf7695b09e73", size = 116758, upload-time = "2026-11-05T20:30:51.775Z" },
+    { url = "https://files.pythonhosted.org/packages/61/54/188fcc228c71a4ae33244008af08c2e7b1945b657390f56d82dfbe4059f0/markdown-3.11.4-py3-none-any.whl", hash = "sha256:2e30b19cead1968f391206e184ca67dfe6805c2eb8f383fb07b4dc90f8288075", size = 119551, upload-time = "2026-11-25T16:26:10.692Z" },
 ]
 
 [[package]]
@@ -353,7 +353,7 @@ wheels = [
 
 [[package]]
 name = "projects"
-version = "1.0.29"
+version = "1.0.30"
 source = { editable = "." }
 dependencies = [
     { name = "clipboard" },
@@ -380,7 +380,7 @@ requires-dist = [
     { name = "dotenv", specifier = ">=0.9.9" },
     { name = "json5", specifier = ">=0.15.0" },
     { name = "platformdirs", specifier = ">=4.11.7" },
-    { name = "psiutils", editable = "/home/jeff/projects/psi-utilities/psiutils" },
+    { name = "psiutils", specifier = ">=2.0.7" },
     { name = "python-dateutil", specifier = ">=2.9.0.post0" },
     { name = "tksheet", specifier = ">=7.6.0" },
 ]
@@ -426,13 +426,13 @@ wheels = [
 
 [[package]]
 name = "psiutils"
-version = "2.0.6"
-source = { editable = "/home/jeff/projects/psi-utilities/psiutils" }
+version = "2.0.8"
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "appdirs" },
     { name = "iniconfig" },
     { name = "markdown", version = "3.10.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "markdown", version = "3.11.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "markdown", version = "3.11.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "packaging" },
     { name = "pillow", version = "12.3.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "pillow", version = "13.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
@@ -450,31 +450,10 @@ dependencies = [
     { name = "tomli" },
     { name = "tomli-w" },
 ]
-
-[package.metadata]
-requires-dist = [
-    { name = "appdirs", specifier = ">=1.4.4" },
-    { name = "iniconfig", specifier = ">=2.1.0" },
-    { name = "markdown", specifier = ">=3.8.2" },
-    { name = "packaging", specifier = ">=25.0" },
-    { name = "pillow", specifier = ">=11.3.0" },
-    { name = "pluggy", specifier = ">=1.6.0" },
-    { name = "psi-toml", specifier = ">=0.0.12" },
-    { name = "psiconfig", specifier = ">=0.0.14" },
-    { name = "pycairo", specifier = ">=1.28.0" },
-    { name = "pygments", specifier = ">=2.19.2" },
-    { name = "pytest", specifier = ">=9.0.2" },
-    { name = "ruff", specifier = ">=0.15.15" },
-    { name = "structlog", specifier = ">=25.4.0" },
-    { name = "tkcalendar", specifier = ">=1.6.1" },
-    { name = "tkinterweb", specifier = ">=4.4.4" },
-    { name = "tkinterweb-tkhtml", specifier = ">=1.1.1" },
-    { name = "tomli", specifier = ">=2.2.1" },
-    { name = "tomli-w", specifier = ">=1.2.0" },
+sdist = { url = "https://files.pythonhosted.org/packages/98/e3/e548bfc68ef15b8612ccb50c972826121d8f3c6ab2bc150738b924fd50c8/psiutils-2.0.8.tar.gz", hash = "sha256:d60d245ea5104317483b997d0d456c1c753bc74d7a30964772044367e98609af", size = 241854, upload-time = "2026-12-09T19:09:52.558Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/18/56/2ecc585d7d24a5e55c6de98e62c2725008b0841d283d864c1b9ed773bdea/psiutils-2.0.8-py3-none-any.whl", hash = "sha256:9716960c6da3e9c0e40395c35cdd004fe5c3d75d2a00c285a3ff5059072e941c", size = 266724, upload-time = "2026-12-09T19:09:50.969Z" },
 ]
-
-[package.metadata.requires-dev]
-dev = [{ name = "pytest" }]
 
 [[package]]
 name = "pycairo"

@@ -10,6 +10,7 @@ from projects.forms.frm_notes import NotesFrame
 from projects.forms.frm_project_edit import ProjectEditFrame
 from projects.forms.frm_project_usage import ProjectVersionsFrame
 from projects.forms.frm_search import SearchFrame
+from projects.forms.frm_tags import TagsFrame
 
 
 class ModuleCaller(ModuleCallerBase):
@@ -31,6 +32,7 @@ class ModuleCaller(ModuleCallerBase):
                 "Compare module between Package and usage. "
                 "Params: project name, secondary project name",
             ),
+            "tags": (self._tags, None),
             # "versions": (self._versions, "Param: project name"),
             "notes": (self._notes, None),
         }
@@ -73,6 +75,11 @@ class ModuleCaller(ModuleCallerBase):
 
         print(f"Comparing...{project_name!r} vs {secondary_name!r}")
         dlg = CompareFrame(self, project, env_version)
+        self.root.wait_window(dlg.root)
+
+    def _tags(self) -> None:
+        print("Showing tags")
+        dlg = TagsFrame(self)
         self.root.wait_window(dlg.root)
 
     # def _versions(self) -> None:

@@ -32,7 +32,7 @@ FRAME_TITLE = "Project management"
 
 TREE_COLUMNS = (
     ColumnDefn("project_name", "Project", 200),
-    ColumnDefn("version", "Version", 80),
+    ColumnDefn("version", "Version", 80, tk.CENTER),
     ColumnDefn("main", "Description", 400),
 )
 
@@ -62,15 +62,17 @@ class AppFrame:
         self.root = root
 
         self.commands = [
-            Command("edit", self._edit_project, True),
-            Command("build", self._build_project, True, tag="build"),
+            Command("edit", self._edit_project, True, text=txt.EDIT),
+            Command(
+                "build", self._build_project, True, tag="build", text=txt.BUILD
+            ),
             Command(
                 "open-file-manager",
                 self._open_dolphin,
                 True,
                 text="File manager",
             ),
-            Command("dev", self._open_development, True),
+            Command("dev", self._open_development, True, text="Development"),
             Command("devin", self._open_devin, True, text="Devin"),
             Command("open-terminal", self._konsole, text="Terminal"),
             Command(
@@ -99,20 +101,29 @@ class AppFrame:
                 self._run_script,
                 tag="run_script",
                 icon_path=BUTTON_ICON_PATH,
+                text=txt.RUN_SCRIPT,
             ),
-            Command("compare", self._compare_project, True, tag="compare"),
-            Command("git_push", self._git_push, True),
+            Command(
+                "compare",
+                self._compare_project,
+                True,
+                tag="compare",
+                text=txt.COMPARE,
+            ),
+            Command("git_push", self._git_push, True, text="Git push"),
             Command(
                 "windows_build",
                 self._build_for_windows,
                 True,
                 tag="windows_build",
+                text="Windows build",
             ),
-            Command("delete", self._delete_project, True),
+            Command("delete", self._delete_project, True, text=txt.DELETE),
             Command("refresh", self._refresh_projects),
         ]
 
         self.projects = data_store.projects
+        self.tags = data_store.tags
         data_store.subscribe(self._populate_tree)
         self.project = Project()
         if config.last_project in self.projects:
@@ -169,8 +180,6 @@ class AppFrame:
         frame.columnconfigure(0, weight=1)
 
         self.tree = self._get_tree(frame)
-        self.tree.bind("<<TreeviewSelect>>", self._tree_clicked)
-        self.tree.bind("<Button-3>", self._show_context_menu)
         self.tree.grid(row=0, column=0, sticky=tk.NSEW, padx=PADL)
 
         v_scroll = tk.Scrollbar(
@@ -217,25 +226,28 @@ class AppFrame:
             selectmode="browse",
             height=15,
             show="headings",
+            tags=self.tags,
         )
         tree.bind("<<TreeviewSelect>>", self._tree_clicked)
         tree.bind("<Button-3>", self._show_context_menu)
         return tree
 
     def _populate_tree(self) -> None:
-        values = self._get_values_for_tree()
-        self.tree.populate(values)
+        values, tags = self._get_values_for_tree()
+        self.tree.populate(values, tags)
         self._set_selection()
 
-    def _get_values_for_tree(self) -> list[tuple]:
+    def _get_values_for_tree(self) -> tuple[list[tuple], list[str]]:
         projects = {
             key: self.projects[key]
             for key in sorted(self.projects.keys(), key=lambda k: k.lower())
         }
-        return [
-            (project.name, project.version, project.description)
-            for project in projects.values()
-        ]
+        tags = []
+        values = []
+        for project in projects.values():
+            values.append((project.name, project.version, project.description))
+            tags.append(project.tag)
+        return values, tags
 
     def _set_selection(self) -> None:
         self.tree.select_item(0, self.project.name)

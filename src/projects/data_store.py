@@ -8,17 +8,29 @@ from __future__ import annotations
 
 import os
 from collections.abc import Callable
+from dataclasses import dataclass
 from pathlib import Path
 
 import projects.io_operations as io
 from projects.config import config
-from projects.constants import CACHED_ENVS_FILE, NOTES_FILE, USER_DATA_DIR
+from projects.constants import (
+    CACHED_ENVS_FILE,
+    NOTES_FILE,
+    TAGS_FILE,
+    USER_DATA_DIR,
+)
 from projects.env_version import EnvironmentVersion
 from projects.project import Project
 
 Listener = Callable[[], None]
 
 PROJECT_FILE = Path(USER_DATA_DIR, config.project_file)
+
+
+@dataclass
+class Tag:
+    foreground: str = ""
+    background: str = ""
 
 
 class ProjectStore:
@@ -28,6 +40,7 @@ class ProjectStore:
         self._projects: dict[str, Project] = self.get_projects()
         self.notes: dict[str, str] = self._get_notes()
         self._listeners: list[Listener] = []
+        self.tags: dict[str, Tag] = self._get_tags()
 
     # -- data access -----------------------------------------------
     @property
@@ -87,9 +100,6 @@ class ProjectStore:
             project_dict[project_name] = project
         return project_dict
 
-    def _get_notes(self) -> dict[str, str]:
-        return io.read_json_file(NOTES_FILE)
-
     def save_projects(self, projects: dict[str, Project] = None) -> int:
         if not projects:
             projects = self.projects
@@ -108,8 +118,15 @@ class ProjectStore:
             self._save_cached_envs(cached_envs)
         return io.update_json_file(PROJECT_FILE, output)
 
+    def _get_notes(self) -> dict[str, str]:
+        return io.read_json_file(NOTES_FILE)
+
     def save_notes(self) -> int:
         return io.update_json_file(NOTES_FILE, self.notes)
+
+    def _get_tags(self) -> dict[str, Tag]:
+        tags = io.read_json_file(TAGS_FILE)
+        return {name: Tag(**tag) for name, tag in tags.items()}
 
     def _get_cached_envs(self) -> dict:
         """Get the cached environments for a project."""
@@ -201,3 +218,8 @@ def _get_part_index(parts: tuple) -> tuple:
 
 # Module-level singleton - this is the instance everyone imports.
 store = ProjectStore()
+
+
+def save_tags(tags: dict[str, Tag]) -> int:
+    tags = {name: tag.__dict__ for name, tag in tags.items()}
+    return io.update_json_file(TAGS_FILE, tags)

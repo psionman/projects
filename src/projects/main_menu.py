@@ -15,6 +15,7 @@ from projects.forms.frm_config import ConfigFrame
 from projects.forms.frm_notes import NotesFrame
 from projects.forms.frm_project_edit import ProjectEditFrame
 from projects.forms.frm_search import SearchFrame
+from projects.forms.frm_tags import TagsFrame
 from projects.text import Text
 
 txt = Text()
@@ -56,6 +57,7 @@ class MainMenu:
             MenuItem(f"{txt.NEW}{txt.ELLIPSIS}", self._new_project),
             MenuItem(f"{txt.SEARCH}{txt.ELLIPSIS}", self._search_for_content),
             MenuItem(f"{txt.NOTES}{txt.ELLIPSIS}", self._notes),
+            MenuItem(f"{txt.TAGS}{txt.ELLIPSIS}", self._tags),
         ]
 
     def _help_menu_items(self) -> list:
@@ -90,6 +92,9 @@ class MainMenu:
 
     def _notes(self, *args):
         NotesFrame(self)
+
+    def _tags(self, *args):
+        TagsFrame(self)
 
     def _dismiss(self) -> None:
         """Quit the application."""

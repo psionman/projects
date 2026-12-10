@@ -30,6 +30,7 @@ SERIALIZABLE_FIELDS = [
     "repository",
     "build_for_windows",
     "modified_versions",
+    "tag",
 ]
 
 DIR_FIELDS = ["base_dir", "source_dir", "script", "desktop_file"]
@@ -71,6 +72,7 @@ class Project:
         self.workbench_colours: dict = {}
         self.modified_versions = []
         self.notes = ""
+        self.tag: str = ""
 
     def __repr__(self) -> str:
         """

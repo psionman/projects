@@ -28,6 +28,7 @@ strings = {
     "GIT_APPLY": "Git Apply",
     "IDE_COLOURS": "IDE Colours",
     "REFRESH_DATABASE": "Refresh projects",
+    "TAGS": "Tags",
 }
 
 

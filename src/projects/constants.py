@@ -36,6 +36,8 @@ STATE_DIR = user_state_dir(__app_name__, __author__)
 
 CACHED_ENVS_FILE = Path(USER_DATA_DIR, "cached_envs.json")
 NOTES_FILE = Path(USER_DATA_DIR, "notes.json")
+TAGS_FILE = Path(USER_DATA_DIR, "tags.json")
+
 
 # Buttons and text
 PSIUTILS_DIR = user_data_dir("psiutils", __author__)
